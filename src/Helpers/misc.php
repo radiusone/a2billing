@@ -601,7 +601,7 @@ function create_help($text): string
 
     return <<< HTML
         <div class="alert alert-info dismissible fade show d-flex align-items-center">
-            <div class="bi bi-question-circle flex-shrink-0 me-2 fs-1"><?= __("Help") ?></div>
+            <div class="bi bi-question-circle flex-shrink-0 me-2 fs-1"><?= _("Help") ?></div>
             <div class="flex-grow-1 mx-2">
                 <div class="mx-2">$text</div>
                 <hr class="m-2"/>

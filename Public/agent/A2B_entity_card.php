@@ -187,7 +187,7 @@ if ($form_action === "addcredit" && !empty($addcredit) && !empty($id)) {
                     );
                 if ($commission_amt) {
                     $commission = a2b_round($addcredit * ($commission_amt / 100));
-                    $description_commission = __("GENERATED COMMISSION OF A CUSTOMER REFILLED BY AN AGENT!");
+                    $description_commission = _("GENERATED COMMISSION OF A CUSTOMER REFILLED BY AN AGENT!");
                     $description_commission.= "\nID CARD : $id";
                     $description_commission.= "\nID REFILL : $id_refill";
                     $description_commission.= "\nREFILL AMOUNT: $addcredit";
