@@ -396,7 +396,7 @@ class FormBO
                 ->insert(compact("credit", "card_id", "description"));
         }
 
-        self::create_lock_card($card_id);
+        self::create_lock_card($card_id, $processed);
     }
 
     /**
@@ -470,7 +470,7 @@ class FormBO
     public static function processing_card_add_agent(int|string $card_id, array $processed): void
     {
         self::create_sipiax_friends($card_id, $processed);
-        self::create_lock_card($card_id);
+        self::create_lock_card($card_id, $processed);
     }
 
     /**
@@ -976,12 +976,11 @@ class FormBO
      * Updates the lock date if card was created locked
      *
      * @param int|numeric-string $card_id
+     * @param array<string,mixed> $processed the values submitted for the save
      * @return void
      */
-    public static function create_lock_card(int|string $card_id): void
+    public static function create_lock_card(int|string $card_id, array $processed): void
     {
-        $form = FormHandler::GetInstance();
-        $processed = $form->getProcessed();
         if (!$processed["block"]) {
             return;
         }
