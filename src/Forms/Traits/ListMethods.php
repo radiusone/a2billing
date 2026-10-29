@@ -99,6 +99,10 @@ trait ListMethods
 
     public function AddListInfoButton(string $url): void
     {
+        $processed = $this->getProcessed();
+        if ($processed["popup_select"] ?? false) {
+            return;
+        }
         $this->listView->addInfoButton(
             new Buttons\InfoButton($url, $this->FG_INSTANCE_NAME)
         );
@@ -106,6 +110,10 @@ trait ListMethods
 
     public function AddListEditButton(?string $url = null, string $condition = ""): void
     {
+        $processed = $this->getProcessed();
+        if ($processed["popup_select"] ?? false) {
+            return;
+        }
         $this->allowEdits = true;
         $url ??= "?form_action=ask-edit&id=";
         $this->listView->addEditButton(
@@ -115,6 +123,10 @@ trait ListMethods
 
     public function AddListDeleteButton(?string $url = null, string $condition = "", array $forbidden = []): void
     {
+        $processed = $this->getProcessed();
+        if ($processed["popup_select"] ?? false) {
+            return;
+        }
         $this->allowDeletes = true;
         $url ??= "?form_action=ask-delete&id=";
         $this->listView->addDeleteButton(
@@ -132,6 +144,10 @@ trait ListMethods
      */
     public function AddListTopButton(string $url, string $label, string $icon = ""): void
     {
+        $processed = $this->getProcessed();
+        if ($processed["popup_select"] ?? false) {
+            return;
+        }
         $this->listView->addTopButton(
             new Buttons\TopButton($url, $label, $icon)
         );
@@ -139,6 +155,10 @@ trait ListMethods
 
     public function AddListAddButton(?string $url = null, ?string $label = null, string $icon = ""): void
     {
+        $processed = $this->getProcessed();
+        if ($processed["popup_select"] ?? false) {
+            return;
+        }
         $url ??= "?form_action=ask-add";
         $label ??= sprintf(_("Add %s"), $this->FG_INSTANCE_NAME);
         $this->allowAdds = true;
@@ -165,6 +185,10 @@ trait ListMethods
         string $match_value = ""
     ): void
     {
+        $processed = $this->getProcessed();
+        if ($processed["popup_select"] ?? false) {
+            return;
+        }
         $condition = "";
         if ($match_index !== "" && $match_value !== "") {
             $condition = sprintf(
@@ -186,8 +210,12 @@ trait ListMethods
      * @param string $label if not specified, defaults to "select"
      * @return void
      */
-    public function AddListSelectActionButton(string $url = "#", string $label = ""): void
+    public function AddListPopupSelectButton(string $url = "#", string $label = ""): void
     {
+        $processed = $this->getProcessed();
+        if (!($processed["popup_select"] ?? false)) {
+            return;
+        }
         $this->listView->addActionButton(
             new Buttons\ActionButton($url, "", $label ?: _("select"), "", "popup-select-button")
         );

@@ -39,11 +39,6 @@ use Illuminate\Database\Query\Builder;
  *
  *
 **/
-
-/**
- * @var numeric-string|null $popup_select
- */
-
 $HD_Form = new FormHandler(
     "cc_logrefill_agent",
     "Agent Refill",

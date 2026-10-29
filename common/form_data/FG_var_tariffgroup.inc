@@ -38,7 +38,7 @@ use Illuminate\Database\Query\Builder;
 **/
 
 /**
- * @var numeric-string|null $popup_select
+ * @var numeric-string $popup_select
  * @var string $popup_formname
  * @var string $popup_fieldname
  */
@@ -70,13 +70,11 @@ if (!$popup_select) {
 $HD_Form->AddListMapping(abbr(_("LCR"), _("Least cost routing type")), "lcrtype", $lcrtype_list_short);
 $HD_Form->AddListSqlMapping(_("Package"), "id_cc_package_offer", Connection::getConnection("cc_package_offer", "id", "label"));
 $HD_Form->AddListMapping(_("Prefix"), "removeinterprefix", $inter_prefix_list_short);
-if ($popup_select) {
-    $HD_Form->AddListSelectActionButton("javascript:sendValue('|param|')");
-} else {
-    $HD_Form->AddListAddButton(icon: "tags");
-    $HD_Form->AddListEditButton();
-    $HD_Form->AddListDeleteButton();
-}
+$HD_Form->AddListPopupSelectButton("javascript:sendValue('|param|')");
+$HD_Form->AddListAddButton(icon: "tags");
+$HD_Form->AddListEditButton();
+$HD_Form->AddListDeleteButton();
+
 
 $HD_Form->AddEditElement(
     _("NAME"),

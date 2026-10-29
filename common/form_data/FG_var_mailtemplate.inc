@@ -40,7 +40,6 @@ use A2billing\Mail;
 getpost_ifset(["from_id"]);
 /**
  * @var string $form_action
- * @var numeric-string $popup_select
  * @var numeric-string $from_id
  */
 
@@ -128,19 +127,16 @@ $HD_Form->AddListMapping(_("Type"), "mailtype", $typemail_list);
 $HD_Form->AddListValue(_("From email"), "fromemail");
 $HD_Form->AddListValue(_("Subject"), "subject");
 
-if ((int)$popup_select >= 1) {
-    $HD_Form->AddListSelectActionButton("javascript:getMailData('|param|')", _("SELECT TEXT"));
-} else {
-    $HD_Form->AddListAddButton("A2B_entity_mailtemplate.php?form_action=ask-add", _("Add MAIL TEMPLATE"), "envelope-open-fill");
-    $HD_Form->AddListEditButton();
-    $HD_Form->AddListDeleteButton();
+$HD_Form->AddListPopupSelectButton("javascript:getMailData('|param|')", _("SELECT TEXT"));
+$HD_Form->AddListAddButton("A2B_entity_mailtemplate.php?form_action=ask-add", _("Add MAIL TEMPLATE"), "envelope-open-fill");
+$HD_Form->AddListEditButton();
+$HD_Form->AddListDeleteButton();
 
-    $HD_Form->AddListActionButton(
-        "A2B_entity_mailtemplate.php?form_action=ask-add&from_id=|param|",
-        _("Copy"),
-        "clipboard-check"
-    );
-}
+$HD_Form->AddListActionButton(
+    "A2B_entity_mailtemplate.php?form_action=ask-add&from_id=|param|",
+    _("Copy"),
+    "clipboard-check"
+);
 
 $HD_Form->SetSearchType(delete: true);
 $HD_Form->AddSearchSqlSelectInput(_("Select language"), "id_language", Connection::getConnection("cc_iso639", "name", "code"));

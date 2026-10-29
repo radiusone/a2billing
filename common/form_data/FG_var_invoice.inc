@@ -39,10 +39,6 @@ use Illuminate\Database\Query\Builder;
  *
  *
 **/
-
-getpost_ifset(["popup_select"]);
-$popup_select ??= "";
-
 $form_action ??= "list";
 
 $HD_Form = new FormHandler(

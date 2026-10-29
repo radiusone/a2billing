@@ -39,10 +39,9 @@ use A2billing\Forms\Validator;
  *
 **/
 
-getpost_ifset(['groupID', 'popup_select']);
+getpost_ifset(['groupID']);
 /**
  * @var numeric-string $groupID
- * @var string $popup_select
  */
 
 if ($groupID !== "0" && $groupID !== "1") {
@@ -67,10 +66,7 @@ $HD_Form->AddListValue(_("User ID"), "userid");
 $HD_Form->AddListValue(_("Login"), "login");
 $HD_Form->AddListValue(_("Name"), "name");
 
-if ($popup_select) {
-    $HD_Form->AddListSelectActionButton("javascript:sendValue('|param|')");
-    return;
-}
+$HD_Form->AddListPopupSelectButton("javascript:sendValue('|param|')");
 
 if (!Admin::allowed(Admin::ACX_MODIFY_ADMINS)) {
     return;

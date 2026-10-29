@@ -41,7 +41,6 @@ use Illuminate\Database\Query\Builder;
  *
 **/
 /**
- * @var numeric-string $popup_select
  * @var string $form_action
  */
 
@@ -99,11 +98,9 @@ $HD_Form->AddSearchDateInput(_("Date"), "date");
 $HD_Form->AddSearchTextInput(_("Account number"), "username");
 $HD_Form->AddSearchTextInput(_("Last name"), "lastname");
 $HD_Form->AddSearchTextInput(_("First name"), "firstname");
-if ($popup_select) {
-    $HD_Form->AddListSelectActionButton("javascript:sendValue('|param|')");
-}
+$HD_Form->AddListPopupSelectButton("javascript:sendValue('|param|')");
 
-if (Admin::allowed(Admin::ACX_MODIFY_PAYMENTS) && !$popup_select) {
+if (Admin::allowed(Admin::ACX_MODIFY_PAYMENTS)) {
     $HD_Form->AddListAddButton(icon: "cash-stack text-success");
     $HD_Form->AddListEditButton();
     $HD_Form->AddListDeleteButton();

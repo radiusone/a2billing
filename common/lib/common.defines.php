@@ -55,7 +55,7 @@ getpost_ifset (['form_action', 'action', 'form_el_index', 'current_page', 'order
  * @var string|null $order
  * @var string|null $sens
  * @var string|null $mydisplaylimit
- * @var string|null $popup_select
+ * @var numeric-string $popup_select
  * @var string|null $popup_formname
  * @var string|null $popup_fieldname
  * @var string|null $ui_language

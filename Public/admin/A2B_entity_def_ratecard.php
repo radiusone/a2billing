@@ -44,7 +44,7 @@ require_once __DIR__ . "/../../common/form_data/FG_var_def_ratecard.inc";
 /**
  * @var A2Billing $A2B
  * @var FormHandler $HD_Form
- * @var string $popup_select
+ * @var numeric-string $popup_select
  * @var string $popup_formname
  * @var string $popup_fieldname
  */
@@ -360,7 +360,7 @@ if ($form_action === "list" && !$popup_select): ?>
 <?php endif; // END if ($form_action == "list" && !$popup_select)
 
 /********************************* BATCH ASSIGNED ***********************************/
-if ($popup_select === "1"): // only triggered from A2B_info_package.php ?>
+if ("$popup_select" === "1"): // only triggered from A2B_info_package.php ?>
 <div class="row pb-3 justify-content-center">
     <div class="col-auto">
         <button class="btn btn-outline-primary btn-sm" data-bs-toggle="modal" data-bs-target="#batchAssignModal">

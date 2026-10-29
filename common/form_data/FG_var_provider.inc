@@ -35,12 +35,6 @@ use A2billing\Forms\Validator;
  *
 **/
 
-/**
- * @var numeric-string $popup_select
- * @var string $popup_fieldname
- * @var string $popup_formname
- */
-
 $HD_Form = new FormHandler("cc_provider", _("Provider"));
 
 $HD_Form->help_text = create_help(
@@ -52,13 +46,11 @@ $HD_Form->AddListValue(_("Name"), "provider_name");
 $HD_Form->AddListValue(_("Creation date"), "creationdate");
 $HD_Form->AddListValue(_("Description"), "description");
 
-if ($popup_select) {
-    $HD_Form->AddListSelectActionButton("javascript:sendValue('|param|')");
-} else {
-    $HD_Form->AddListAddButton(icon: "outlet");
-    $HD_Form->AddListEditButton();
-    $HD_Form->AddListDeleteButton();
-}
+$HD_Form->AddListPopupSelectButton("javascript:sendValue('|param|')");
+$HD_Form->AddListAddButton(icon: "outlet");
+$HD_Form->AddListEditButton();
+$HD_Form->AddListDeleteButton();
+
 
 $HD_Form->AddEditElement(
     _("PROVIDER NAME"),

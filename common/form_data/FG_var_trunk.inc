@@ -88,13 +88,10 @@ $HD_Form->AddSearchTextInput(_("IP or Host"), 'providerip');
 $HD_Form->AddSearchSqlSelectInput(_("Provider"), "id_provider", Connection::getConnection("cc_provider", "provider_name", "id"));
 $HD_Form->AddSearchSelectInput(_("Status"), "status", [_("Inactive"), _("Active")]);
 
-if ($popup_select) {
-    $HD_Form->AddListSelectActionButton("javascript:sendValue('|param|')");
-} else {
-    $HD_Form->AddListAddButton("A2B_entity_trunk.php?form_action=ask-add", _("Add Trunk"), "hdd-network-fill");
-    $HD_Form->AddListEditButton();
-    $HD_Form->AddListDeleteButton();
-}
+$HD_Form->AddListPopupSelectButton("javascript:sendValue('|param|')");
+$HD_Form->AddListAddButton("A2B_entity_trunk.php?form_action=ask-add", _("Add Trunk"), "hdd-network-fill");
+$HD_Form->AddListEditButton();
+$HD_Form->AddListDeleteButton();
 
 
 $HD_Form->AddEditSqlSelect(

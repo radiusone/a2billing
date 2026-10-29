@@ -46,9 +46,8 @@ require_once __DIR__ . "/../../common/form_data/FG_var_mailtemplate.inc";
 
 Admin::checkPageAccess(Admin::ACX_MAIL);
 
-getpost_ifset(["popup_select", "form_action", "action", "id"]);
+getpost_ifset(["form_action", "action", "id"]);
 /**
- * @var string $popup_select
  * @var string $form_action
  * @var string $action
  * @var numeric-string|null $id

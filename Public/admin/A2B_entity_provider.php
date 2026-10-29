@@ -41,7 +41,6 @@ require_once __DIR__ . "/../../common/lib/admin.defines.php";
 require_once __DIR__ . "/../../common/form_data/FG_var_provider.inc";
 /**
  * @var FormHandler $HD_Form
- * @var numeric-string $popup_select
  */
 
 Admin::checkPageAccess(Admin::ACX_TRUNK);

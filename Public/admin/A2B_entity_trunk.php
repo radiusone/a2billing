@@ -44,17 +44,6 @@ require_once __DIR__ . "/../../common/form_data/FG_var_trunk.inc";
 
 Admin::checkPageAccess(Admin::ACX_TRUNK);
 
-getpost_ifset([
-    'popup_select',
-    'popup_formname',
-    'popup_fieldname',
-]);
-/**
- * @var string $popup_select
- * @var string $popup_formname
- * @var string $popup_fieldname
- */
-
 $form_action ??= "list";
 $list = $HD_Form->perform_action($form_action);
 

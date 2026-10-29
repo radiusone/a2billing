@@ -39,9 +39,6 @@ use A2billing\Forms\Validator;
 **/
 /**
  * @var string $form_action
- * @var string $popup_select
- * @var string $popup_fieldname
- * @var string $popup_formname
  */
 
 $HD_Form = new FormHandler(

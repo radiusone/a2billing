@@ -14,7 +14,7 @@ use Illuminate\Database\Query\Builder;
 
 /**
  * @var A2Billing $A2B
- * @var string $popup_select
+ * @var numeric-string $popup_select
  * @var string $popup_formname
  * @var string $popup_fieldname
  * @var string $form_action
@@ -96,11 +96,11 @@ if ($A2B->config['webui']['delete_fk_card'] ?? true) {
     $HD_Form->delete_message_confirm_fk = _("You are going to remove a card that have SIP/IAX accounts and/or CallerIDs attached to it ! Please confirm that you really want to remove this card ? ");
 }
 
-if (!$popup_select && (is_admin() || Agent::allowed(Agent::ACX_GENERATE_CUSTOMER))) {
+if (is_admin() || Agent::allowed(Agent::ACX_GENERATE_CUSTOMER)) {
     $HD_Form->AddListTopButton("A2B_entity_card_multi.php", _("Generate Customers"), "people-fill");
 }
 
-if (!$popup_select && (is_admin() || Agent::allowed(Agent::ACX_CREATE_CUSTOMER))) {
+if (is_admin() || Agent::allowed(Agent::ACX_CREATE_CUSTOMER)) {
     $HD_Form->AddListTopButton("A2B_entity_card.php?form_action=ask-add", _("Add Customer"), "person-fill");
 }
 
@@ -246,10 +246,10 @@ $HD_Form->AddListFilter("username", _("Account Number"));
 if (!is_customer()) {
     $HD_Form->AddListAddButton();
 }
-if (!$popup_select && (Admin::allowed(Admin::ACX_MODIFY_CUSTOMERS) || Agent::allowed(Agent::ACX_EDIT_CUSTOMER) || Customer::allowed(Customer::ACX_PERSONALINFO))) {
+if (Admin::allowed(Admin::ACX_MODIFY_CUSTOMERS) || Agent::allowed(Agent::ACX_EDIT_CUSTOMER) || Customer::allowed(Customer::ACX_PERSONALINFO)) {
     $HD_Form->AddListEditButton();
 }
-if (!$popup_select && (Admin::allowed(Admin::ACX_MODIFY_CUSTOMERS) || Agent::allowed(Agent::ACX_DELETE_CUSTOMER))) {
+if (Admin::allowed(Admin::ACX_MODIFY_CUSTOMERS) || Agent::allowed(Agent::ACX_DELETE_CUSTOMER)) {
     $HD_Form->AddListDeleteButton();
 }
 
@@ -291,50 +291,48 @@ $HD_Form->AddSearchSqlSelectInput(
         ->addSelect("id")
 );
 
-if ($popup_select) {
-    // popup window
-    switch ($popup_select) {
-        case 1: $HD_Form->AddListSelectActionButton("javascript:sendValue('|param|')"); break;
-        case 2: $HD_Form->AddListSelectActionButton("javascript:sendValue('|username|')"); break;
-        // populate 2 fields, for A2B_entity_friend.php
-        case 3: $HD_Form->AddListSelectActionButton("javascript:sendValue('|param|', '|username|', 'accountcode')"); break;
-    }
-} elseif ($form_action === "list") {
-    $HD_Form->AddListInfoButton("A2B_info_card.php?id=");
+switch ($popup_select) {
+    case 1: $HD_Form->AddListPopupSelectButton("javascript:sendValue('|param|')"); break;
+    case 2: $HD_Form->AddListPopupSelectButton("javascript:sendValue('|username|')"); break;
+    // populate 2 fields, for A2B_entity_friend.php
+    case 3: $HD_Form->AddListPopupSelectButton("javascript:sendValue('|param|', '|username|', 'accountcode')"); break;
+}
+$HD_Form->AddListInfoButton("A2B_info_card.php?id=");
 
-    if (!empty($A2B->config["webui"]['buddy_sip_file']) && (is_admin() || Agent::allowed(Agent::ACX_VOIPCONF))) {
+if (!empty($A2B->config["webui"]['buddy_sip_file']) && (is_admin() || Agent::allowed(Agent::ACX_VOIPCONF))) {
+    $HD_Form->AddListActionButton(
+        "A2B_entity_friend.php?voip_type=sip&form_action=add_sip&id_cc_card=|id_|&cardnumber=|username_|&useralias=|alias_|",
+        _("SIP")
+    );
+}
+if (!empty($A2B->config["webui"]['buddy_iax_file']) && (is_admin() || Agent::allowed(Agent::ACX_VOIPCONF))) {
+    $HD_Form->AddListActionButton(
+        "A2B_entity_friend.php?voip_type=iax&form_action=add_iax&id_cc_card=|id_|&cardnumber=|username_|&useralias=|alias_|",
+        _("IAX")
+    );
+}
+if (is_admin()) {
+    $HD_Form->AddListActionButton(
+        "A2B_entity_payment.php?form_action=ask-add&card_id=|id_|",
+        _("Add Payment to this Card"),
+        "cash-stack",
+        "text-success"
+    );
+    if (Connection::getConnection("cc_subscription_service")->count()) {
         $HD_Form->AddListActionButton(
-            "A2B_entity_friend.php?voip_type=sip&form_action=add_sip&id_cc_card=|id_|&cardnumber=|username_|&useralias=|alias_|",
-            _("SIP")
+            "A2B_entity_subscriber.php?form_action=ask-add&id=|id_|",
+            _("Add New Subscription to this Card"),
+            "journal-plus"
         );
     }
-    if (!empty($A2B->config["webui"]['buddy_iax_file']) && (is_admin() || Agent::allowed(Agent::ACX_VOIPCONF))) {
-        $HD_Form->AddListActionButton(
-            "A2B_entity_friend.php?voip_type=iax&form_action=add_iax&id_cc_card=|id_|&cardnumber=|username_|&useralias=|alias_|",
-            _("IAX")
-        );
-    }
-    if (is_admin()) {
-        $HD_Form->AddListActionButton(
-            "A2B_entity_payment.php?form_action=ask-add&card_id=|id_|",
-            _("Add Payment to this Card"),
-            "cash-stack",
-            "text-success"
-        );
-        if (Connection::getConnection("cc_subscription_service")->count()) {
-            $HD_Form->AddListActionButton(
-                "A2B_entity_subscriber.php?form_action=ask-add&id=|id_|",
-                _("Add New Subscription to this Card"),
-                "journal-plus"
-            );
-        }
-        $HD_Form->AddListActionButton(
-            "A2B_mass_mail.php?form_action=ask-add&id=|id_|",
-            _("Email to this Customer"),
-            "envelope"
-        );
-    }
-} elseif (Admin::allowed(Admin::ACX_MODIFY_CUSTOMERS) || Agent::allowed(Agent::ACX_EDIT_CUSTOMER) || Customer::allowed(Customer::ACX_PERSONALINFO)) {
+    $HD_Form->AddListActionButton(
+        "A2B_mass_mail.php?form_action=ask-add&id=|id_|",
+        _("Email to this Customer"),
+        "envelope"
+    );
+}
+
+if (Admin::allowed(Admin::ACX_MODIFY_CUSTOMERS) || Agent::allowed(Agent::ACX_EDIT_CUSTOMER) || Customer::allowed(Customer::ACX_PERSONALINFO)) {
     if (empty($cardnumber_length) || !is_numeric($cardnumber_length)) {
         $cardnumber_length = min($A2B->cardnumber_range);
     }

@@ -37,7 +37,7 @@ use Illuminate\Database\Query\Builder;
 **/
 
 /**
- * @var string $popup_select
+ * @var numeric-string $popup_select
  * @var string $popup_formname
  * @var string $popup_fieldname
  */
@@ -55,13 +55,10 @@ $HD_Form->help_text = create_help(_("Prefix list with destinations."));
 $HD_Form->AddListValue(_("Prefix"), "prefix");
 $HD_Form->AddListValue(_("Destination"), "destination");
 
-if ($popup_select) {
-    $HD_Form->AddListSelectActionButton("javascript:sendValue('|param|')");
-} else {
-    $HD_Form->AddListAddButton(icon: "geo-alt-fill");
-    $HD_Form->AddListEditButton();
-    $HD_Form->AddListDeleteButton();
-}
+$HD_Form->AddListPopupSelectButton("javascript:sendValue('|param|')");
+$HD_Form->AddListAddButton(icon: "geo-alt-fill");
+$HD_Form->AddListEditButton();
+$HD_Form->AddListDeleteButton();
 
 $HD_Form->AddEditElement(
     _("PREFIX"),

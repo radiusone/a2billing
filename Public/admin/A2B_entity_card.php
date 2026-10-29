@@ -47,7 +47,7 @@ require_once __DIR__ . "/../../common/form_data/FG_var_card.inc";
  * @var array $cardstatus_list
  * @var array $language_list
  * @var string $cardnumber_length
- * @var string $popup_select
+ * @var numeric-string $popup_select
  * @var string $popup_formname
  * @var string $popup_fieldname
  */

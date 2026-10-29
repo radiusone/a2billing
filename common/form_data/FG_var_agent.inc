@@ -39,11 +39,9 @@ use Illuminate\Database\Query\Builder;
  *
  *
 **/
-
-getpost_ifset(["form_action", "popup_select"]);
 /**
  * @var string $form_action
- * @var string $popup_select
+ * @var numeric-string $popup_select
  */
 
 $HD_Form = new FormHandler(
@@ -116,9 +114,9 @@ if ($popup_select) {
 }
 
 $HD_Form->AddListEditButton();
-if ($popup_select) {
-    $HD_Form->AddListSelectActionButton("javascript:sendValue('|param|')");
-} elseif (Admin::allowed(Admin::ACX_MODIFY_AGENTS) || Agent::allowed(Agent::ACX_MYACCOUNT)) {
+$HD_Form->AddListPopupSelectButton("javascript:sendValue('|param|')");
+
+if (Admin::allowed(Admin::ACX_MODIFY_AGENTS) || Agent::allowed(Agent::ACX_MYACCOUNT)) {
     $HD_Form->AddListEditButton();
     if (is_admin()) {
         $HD_Form->AddListAddButton("A2B_entity_agent.php?form_action=ask-add&groupID=0");

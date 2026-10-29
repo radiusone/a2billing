@@ -42,7 +42,7 @@ use Illuminate\Database\Query\Builder;
 /**
  * @var A2Billing $A2B
  * @var string $form_action
- * @var string $popup_select
+ * @var numeric-string $popup_select
  * @var string $popup_formname
  * @var string $popup_fieldname
  */
@@ -139,7 +139,7 @@ if (is_admin()) {
 }
 $HD_Form->AddListValue(abbr(_("Sell"), _("Sell Rate")), $use_lcr_callplan ? Connection::getConnection()->raw("MIN(rateinitial) AS rateinitial") : "rateinitial", "get_money_precise");
 
-if (!$popup_select && is_admin()) {
+if (is_admin()) {
     $HD_Form->AddListValue(_("Start"), "startdate")
         ->AddListValue(_("Stop"), "stopdate")
         ->AddListValue(abbr(_("Init."), _("Initial Billing Block")), "initblock")
@@ -149,18 +149,14 @@ if (!$popup_select && is_admin()) {
     $HD_Form->AddListAddButton();
     $HD_Form->AddListEditButton();
     $HD_Form->AddListDeleteButton();
-} elseif (!$popup_select && is_agent()) {
+} elseif (is_agent()) {
     $HD_Form->AddListValue(_("Start"), "startdate");
     $HD_Form->AddListValue(_("Stop"), "stopdate");
     $HD_Form->AddListValue(abbr(_("Conn."), _("Connect Charge")), "connectcharge", "get_money");
 }
 
-if ($popup_select) {
-    $HD_Form->AddListSelectActionButton("javascript:sendRateToPackage('|param|')");
-} else {
-    $HD_Form->AddListFilter("dialprefix", _("Dial Prefix"));
-}
-
+$HD_Form->AddListPopupSelectButton("javascript:sendRateToPackage('|param|')");
+$HD_Form->AddListFilter("dialprefix", _("Dial Prefix"));
 $HD_Form->SetSearchType(true, false, is_admin());
 // Search form
 if (!is_customer()) {

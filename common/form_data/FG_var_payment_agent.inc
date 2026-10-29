@@ -41,7 +41,6 @@ use Illuminate\Database\Query\Builder;
 **/
 
 /**
- * @var numeric-string $popup_select
  * @var string $form_action
  */
 

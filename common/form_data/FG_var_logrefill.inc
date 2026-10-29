@@ -44,7 +44,6 @@ use Illuminate\Database\Query\Builder;
 getpost_ifset(["card_id"]);
 /**
  * @var string $form_action
- * @var string $popup_select
  * @var string $card_id
  */
 $form_action ??= "list";

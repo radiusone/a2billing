@@ -42,7 +42,6 @@ use Illuminate\Database\Query\Builder;
 **/
 
 /**
- * @var string $popup_select
  * @var string $form_action
  */
 

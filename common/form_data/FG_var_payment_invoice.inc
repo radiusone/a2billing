@@ -35,13 +35,6 @@ use Illuminate\Database\Query\Builder;
  *
  *
 **/
-
-/**
- * @var numeric-string $popup_select
- * @var string $popup_formname
- * @var string $popup_fieldname
- */
-
 getpost_ifset(["card", "invoice"]);
 /**
  * @var string $card
@@ -66,7 +59,7 @@ $HD_Form->AddListValue(_("Amount"), "payment", "get_money");
 $HD_Form->AddListValue(_("Description"), "description");
 $HD_Form->AddListMapping(_("Type"), "payment_type", getRefillType_List());
 
-$HD_Form->AddListSelectActionButton(
+$HD_Form->AddListPopupSelectButton(
     "javascript:gotoAddPage('|param|')",
     _("ADD")
 );

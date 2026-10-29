@@ -8,7 +8,7 @@ require_once("header.php");
 require_once __DIR__ . "/../../../common/lib/admin.defines.php";
 /**
  * @var A2Billing $A2B
- * @var string $popup_select
+ * @var numeric-string $popup_select
  * @var int|null $menu_section
  */
 $menu_section ??= 0;
