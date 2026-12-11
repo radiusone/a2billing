@@ -693,7 +693,7 @@ class FormHandler
         $split_values = [];
 
         foreach ($this->editForm->getElements(except: [Section::class, HasMany::class]) as $row) {
-            $field = $row->column;
+            $field = $row->name;
             if ($field === "" || $row->isDisabled() || !array_key_exists($field, $processed)) {
                 continue;
             }
@@ -786,7 +786,7 @@ class FormHandler
         $values = [];
 
         foreach ($this->editForm->getElements(except: [Section::class, HasMany::class]) as $row) {
-            $field = $row->column;
+            $field = $row->name;
             if ($field === "" || $row->isDisabled() || !array_key_exists($field, $processed)) {
                 continue;
             }
