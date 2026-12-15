@@ -8,9 +8,9 @@ UPDATE cc_timezone SET gmtzone = '(GMT-07:00) Mountain Time (US)' WHERE zone = '
 INSERT IGNORE INTO cc_timezone(gmtzone, zone) VALUES ('(GMT-06:00) Alberta Time', 'America/Edmonton');
 
 -- separate these for changes that are likely in the near future
-UPDATE cc_timezone SET gmtzone = '(GMT-06:00) Central Time (US)' WHERE gmtzone = 'America/Chicago';
+UPDATE cc_timezone SET gmtzone = '(GMT-06:00) Central Time (US)' WHERE zone = 'America/Chicago';
 INSERT IGNORE INTO cc_timezone(gmtzone, zone) VALUES ('(GMT-06:00) Central Time (Canada)', 'America/Winnipeg');
-UPDATE cc_timezone SET gmtzone = '(GMT-05:00) Eastern Time (US)' WHERE gmtzone = 'America/New_York';
+UPDATE cc_timezone SET gmtzone = '(GMT-05:00) Eastern Time (US)' WHERE zone = 'America/New_York';
 INSERT IGNORE INTO cc_timezone(gmtzone, zone) VALUES ('(GMT-05:00) Eastern Time (Canada)', 'America/Toronto');
 
 -- missing time zone
