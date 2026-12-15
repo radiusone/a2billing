@@ -314,19 +314,7 @@ class FormHandler
 
     public function getProcessed(): array
     {
-        $processed = [];
-        $vars = array_merge($_GET, $_POST);
-        foreach ($vars as $key => $value) {
-            // post fields can't contain . so they are replaced with ^^ at render time
-            // todo: find out if there's a reason both versions are kept
-            if (str_contains($key, "^^")) {
-                $processed[$key] ??= $value;
-                $key = str_replace("^^", ".", $key);
-            }
-            $processed[$key] ??= $value;
-        }
-
-        return $processed;
+        return array_merge($_GET, $_POST);
     }
 
     /**
